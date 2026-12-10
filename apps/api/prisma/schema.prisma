@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String                   @id @default(cuid())
+  email        String                   @unique
+  displayName  String?
+  createdAt    DateTime                 @default(now())
+  preferences  UserLanguagePreference?
+  settings     TranslationSettings?
+  translations TranslationHistory[]
+}
+
+model UserLanguagePreference {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  preferredLanguage String   @default("en")
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  updatedAt         DateTime @updatedAt
+}
+
+model TranslationSettings {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  autoTranslate Boolean  @default(true)
+  showOriginal  Boolean  @default(true)
+  tone          String   @default("natural")
+  saveHistory   Boolean  @default(false)
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  updatedAt     DateTime @updatedAt
+}
+
+model TranslationHistory {
+  id             String   @id @default(cuid())
+  userId         String
+  sourceLanguage String?
+  targetLanguage String
+  translatedText String
+  provider       String
+  createdAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}

@@ -1,0 +1,13 @@
+{
+  "name": "lingualayer",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @lingualayer/api dev",
+    "dev:dashboard": "pnpm --filter @lingualayer/dashboard dev",
+    "build:api": "pnpm --filter @lingualayer/api build",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": { "typescript": "^5.7.3" }
+}
