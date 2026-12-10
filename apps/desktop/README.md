@@ -1,6 +1,6 @@
 # LinguaLayer Desktop (Phase 2)
 
-The Windows desktop client will be implemented here in Phase 2 using Electron + React + TypeScript.
+The Windows desktop client is planned for Phase 2 using Electron + React + TypeScript.
 
 Planned responsibilities:
 - Main process: app lifecycle, secure IPC and global shortcut registration.
